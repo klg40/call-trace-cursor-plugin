@@ -1,56 +1,37 @@
 # Call Trace for Cursor
 
-Connect Cursor to your Call Trace workspace through a hosted, read-only MCP server.
-
-## What Cursor can do
-
-- Search calls by text, status, agent, queue, or date.
-- Read call metadata and processing status.
-- Inspect transcripts and speaker-separated chunks.
-- Explain QA scores, summaries, script adherence, emotions, and prohibited-phrase findings.
-- Compare call volume, completion, errors, and agent performance.
+Find a call in your Call Trace workspace, check whether its transcript is ready, and read the redacted text in Cursor.
 
 ## Install
 
-Install **Call Trace** from the Cursor Marketplace. Cursor will configure the remote MCP server and open your browser to complete Call Trace OAuth authorization.
+To install the plugin locally, run these commands on macOS or Linux, then run **Developer: Reload Window** in Cursor.
 
-For local plugin testing, copy this repository to:
-
-```text
-~/.cursor/plugins/local/call-trace
+```sh
+mkdir -p ~/.cursor/plugins/local
+git clone https://github.com/klg40/call-trace-cursor-plugin.git ~/.cursor/plugins/local/call-trace
 ```
 
-Then restart Cursor or run **Developer: Reload Window**.
+You can also connect the same MCP server directly from the [Call Trace connection guide](https://www.call-trace.com/en/mcp). Choose **Cursor** and follow the install link.
 
-## Authentication and permissions
-
-- Endpoint: `https://www.call-trace.com/mcp`
-- Transport: Streamable HTTP
-- Authentication: OAuth 2.1 authorization code flow with PKCE
-- Scope: `analysis:read`
-- Access: read-only and restricted to the authenticated user's company
-
-The plugin does not expose create, update, or delete tools. OAuth access can be revoked from Call Trace or disconnected in Cursor.
+When Cursor prompts you to connect, sign in to Call Trace as a workspace administrator. Confirm the company shown on the consent screen and approve read-only access.
 
 ## Available tools
 
 | Tool | Purpose |
 | --- | --- |
-| `search_calls` | Find calls using text, status, agent, queue, and date filters. |
-| `get_call` | Read call metadata and processing status. |
-| `get_transcript` | Read transcript text and speaker chunks. |
-| `get_call_analysis` | Read QA scores, summaries, script steps, emotion, and prohibited-phrase findings. |
-| `get_team_metrics` | Summarize volume, completion, errors, and agent scores. |
+| `search_calls` | List calls by recording reference, processing status, queue, or date range. |
+| `get_call` | Look up a call ID to see its status, queue, creation time, and transcript availability. |
+| `get_transcript` | Read the text for a specific call ID. Call Trace redacts common email, phone, payment, government ID, and credential patterns before returning the text. |
 
 ## Example prompts
 
-- “Find my latest completed calls and summarize their QA scores.”
-- “Show the transcript and QA analysis for this call.”
-- “Compare agent performance during the last 30 days.”
+- “List my five most recent completed calls.”
+- “Is the transcript available for call `<call ID>`?”
+- “Show me the redacted transcript for that call.”
 
 ## Security
 
-Every MCP request is tenant-scoped on the server. Call Trace never uses an identifier supplied by the model to bypass the company associated with the OAuth token.
+Cursor connects directly to `https://www.call-trace.com/mcp` using Streamable HTTP and OAuth with PKCE. The `analysis:read` scope permits reads only within the company that authorized the connection. A workspace administrator can revoke access in **Call Trace → Integrations**.
 
 - [Privacy policy](https://www.call-trace.com/privacy)
 - [Terms of service](https://www.call-trace.com/terms)

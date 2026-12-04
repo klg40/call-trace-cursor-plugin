@@ -1,8 +1,8 @@
 {
   "name": "call-trace",
   "displayName": "Call Trace",
-  "description": "Search calls, inspect transcripts and QA analysis, and compare contact-center performance with read-only access to your Call Trace workspace.",
-  "version": "0.1.2",
+  "description": "Find calls in your Call Trace workspace, check their processing status, and read redacted transcripts in Cursor.",
+  "version": "0.2.0",
   "author": {
     "name": "Call Trace",
     "email": "support@call-trace.com",
@@ -12,11 +12,11 @@
   "repository": "https://github.com/klg40/call-trace-cursor-plugin",
   "license": "MIT",
   "keywords": [
-    "call-analytics",
-    "transcripts",
-    "quality-assurance",
+    "call-records",
+    "redacted-transcripts",
     "contact-center",
     "mcp"
   ],
-  "logo": "assets/icon.png"
+  "logo": "assets/icon.png",
+  "mcpServers": "./mcp.json"
 }

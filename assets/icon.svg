@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 88 88" role="img" aria-label="Call Trace">
-  <rect width="88" height="88" rx="28" fill="#132A45" />
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
-    <path d="M28 28v29a3 3 0 0 0 3 3h28" />
-    <path d="M39 55V43" />
-    <path d="M48 55V32" />
-    <path d="M57 55V39" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Call Trace</title>
+  <rect width="400" height="400" fill="#6454EA" />
+  <path
+    transform="scale(.390625)"
+    fill="#FFFFFF"
+    d="M561 138 780 253C807 267 824 289 824 318V599C824 617 814 628 797 637L731 673C719 680 706 680 694 675L301 497C276 486 246 504 246 534V575C246 591 255 605 272 613L535 742H692L549 889H485L236 768C213 757 199 731 199 699L200 417C200 395 211 386 222 378L270 346C287 336 312 338 332 346L737 537C758 547 782 538 791 519C793 514 794 508 794 501V462C794 449 787 441 778 435L561 331Z"
+  />
 </svg>
